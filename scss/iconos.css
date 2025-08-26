@@ -1,0 +1,11 @@
+.icono {
+    width: 40px; /* Ajusta el tamaño según sea necesario */
+    height: 40px; /* Ajusta el tamaño según sea necesario */
+    margin-right: 10px; /* Espacio entre el icono y el texto */
+}
+
+.icono-grande {
+    width: 80px; /* Doble del tamaño original */
+    height: 80px; /* Doble del tamaño original */
+    margin-right: 10px; /* Espacio entre el icono y el texto */
+}

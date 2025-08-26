@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <title>Constructora XYZ</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Construcción profesional" name="keywords">
+    <meta content="Constructora líder en proyectos residenciales e industriales" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Flaticon Font -->
+    <link href="lib/flaticon/font/flaticon.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+
+    <!-- Iconos Stylesheet -->
+    <link href="css/iconos.css" rel="stylesheet">
+
+    <!-- Iconos Stylesheet -->
+    <link href="scss/iconos.css" rel="stylesheet">
+
+    <!-- Chatbot Start -->
+<div id="chatbot-container" style="display: none; position: fixed; bottom: 100px; left: 20px; width: 400px; height: 500px; z-index: 9999; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); border-radius: 10px; overflow: hidden;">
+    <iframe src="https://copilotstudio.microsoft.com/environments/Default-6ca34ae1-466f-44bc-a7aa-0ac5a78c61b1/bots/cr3a3_agente1Mb_q8i/webchat?__version__=2" frameborder="0" style="width: 100%; height: 100%;"></iframe>
+</div>
+
+<!-- Chatbot Button with Custom Image -->
+<div id="chatbot-toggle" class="draggable-chatbot levitate">
+    <img src="imagenes/chatbot.png" alt="Chatbot" class="chatbot-icon">
+</div>
+
+<!-- Chatbot Container (Oculto por defecto) -->
+<div id="chatbot-container" style="display: none; position: fixed; bottom: 90px; left: 20px; width: 300px; height: 400px; background-color: white; border-radius: 10px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); z-index: 9998; overflow: hidden;">
+    <div style="background-color: #007bff; padding: 10px; color: white; display: flex; justify-content: space-between; align-items: center;">
+        <span>Asistente Virtual</span>
+        <span id="close-chatbot" style="cursor: pointer;">×</span>
+    </div>
+    <div style="padding: 15px; height: calc(100% - 40px); overflow-y: auto;">
+        <!-- Aquí va el contenido del chatbot -->
+        <p>¡Hola! ¿En qué puedo ayudarte hoy?</p>
+    </div>
+</div>
+
+<style>
+.draggable-chatbot {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    width: 60px;
+    height: 60px;
+    background-color: #007bff;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    cursor: grab;
+    z-index: 9999;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    user-select: none;
+    touch-action: none;
+}
+
+.draggable-chatbot:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.draggable-chatbot:active {
+    cursor: grabbing;
+    animation-play-state: paused;
+}
+
+.chatbot-icon {
+    width: 40px;
+    height: 40px;
+    transition: transform 0.3s ease;
+}
+
+.draggable-chatbot:hover .chatbot-icon {
+    transform: rotate(10deg);
+}
+
+/* Animación de levitación */
+@keyframes levitate {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+    25% {
+        transform: translateY(-5px) rotate(2deg);
+        box-shadow: 0 9px 12px rgba(0, 0, 0, 0.15);
+    }
+    50% {
+        transform: translateY(-8px) rotate(0deg);
+        box-shadow: 0 12px 16px rgba(0, 0, 0, 0.1);
+    }
+    75% {
+        transform: translateY(-5px) rotate(-2deg);
+        box-shadow: 0 9px 12px rgba(0, 0, 0, 0.15);
+    }
+    100% {
+        transform: translateY(0) rotate(0deg);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+}
+
+.levitate {
+    animation: levitate 3s ease-in-out infinite;
+}
+
+/* Animación de pulso */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+}
+
+.pulse-animation {
+    animation: pulse 2s infinite;
+}
+
+/* Animación de resplandor */
+@keyframes glow {
+    0% {
+        box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 15px rgba(0, 123, 255, 0.8), 0 0 20px rgba(0, 123, 255, 0.5);
+    }
+    100% {
+        box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+    }
+}
+
+/* Aplicar el resplandor junto con la levitación */
+.levitate.with-glow {
+    animation: levitate 3s ease-in-out infinite, glow 2s infinite;
+}
+</style>
+
+<!-- JavaScript para Chatbot Arrastrable y Comportamiento -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const chatbotContainer = document.getElementById('chatbot-container');
+    const chatbotToggle = document.getElementById('chatbot-toggle');
+    const closeBtn = document.getElementById('close-chatbot');
+    let isIdle = true;
+    let idleTimer;
+    
+    // Función para activar el modo inactivo
+    function activateIdleMode() {
+        if (chatbotContainer.style.display === 'none') {
+            chatbotToggle.classList.add('with-glow');
+            isIdle = true;
+        }
+    }
+    
+    // Reiniciar el temporizador de inactividad
+    function resetIdleTimer() {
+        clearTimeout(idleTimer);
+        chatbotToggle.classList.remove('with-glow');
+        isIdle = false;
+        idleTimer = setTimeout(activateIdleMode, 10000); // 10 segundos de inactividad
+    }
+    
+    // Iniciar el temporizador de inactividad
+    resetIdleTimer();
+    
+    // Agregar animación de pulso después de 5 segundos si no ha sido clickeado
+    setTimeout(() => {
+        if (chatbotContainer.style.display === 'none') {
+            chatbotToggle.classList.add('pulse-animation');
+            setTimeout(() => {
+                chatbotToggle.classList.remove('pulse-animation');
+            }, 3000);
+        }
+    }, 5000);
+    
+    // Función para hacer el chatbot arrastrable
+    function makeDraggable(element) {
+        let pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
+        
+        element.onmousedown = dragMouseDown;
+        element.ontouchstart = dragTouchStart;
+        
+        function dragMouseDown(e) {
+            e.preventDefault();
+            // Obtener la posición del cursor al inicio
+            pos3 = e.clientX;
+            pos4 = e.clientY;
+            
+            // Pausar animaciones durante el arrastre
+            element.style.animationPlayState = 'paused';
+            
+            // Reiniciar temporizador de inactividad
+            resetIdleTimer();
+            
+            document.onmouseup = closeDragElement;
+            document.onmousemove = elementDrag;
+        }
+        
+        function dragTouchStart(e) {
+            const touch = e.touches[0];
+            pos3 = touch.clientX;
+            pos4 = touch.clientY;
+            
+            // Pausar animaciones durante el arrastre
+            element.style.animationPlayState = 'paused';
+            
+            // Reiniciar temporizador de inactividad
+            resetIdleTimer();
+            
+            document.ontouchend = closeDragElement;
+            document.ontouchmove = elementTouchDrag;
+        }
+        
+        function elementDrag(e) {
+            e.preventDefault();
+           
+            pos1 = pos3 - e.clientX;
+            pos2 = pos4 - e.clientY;
+            pos3 = e.clientX;
+            pos4 = e.clientY;
+            
+            // Establecer la nueva posición
+            element.style.top = (element.offsetTop - pos2) + "px";
+            element.style.left = (element.offsetLeft - pos1) + "px";
+            element.style.bottom = "auto";
+            element.style.right = "auto";
+        }
+        
+        function elementTouchDrag(e) {
+            const touch = e.touches[0];
+            pos1 = pos3 - touch.clientX;
+            pos2 = pos4 - touch.clientY;
+            pos3 = touch.clientX;
+            pos4 = touch.clientY;
+            
+            element.style.top = (element.offsetTop - pos2) + "px";
+            element.style.left = (element.offsetLeft - pos1) + "px";
+            element.style.bottom = "auto";
+            element.style.right = "auto";
+        }
+        
+        function closeDragElement() {
+            // Detener movimiento cuando se suelta el ratón
+            document.onmouseup = null;
+            document.onmousemove = null;
+            document.ontouchend = null;
+            document.ontouchmove = null;
+            
+            // Reanudar animaciones
+            element.style.animationPlayState = 'running';
+            
+            // Ajustar la posición del contenedor del chatbot para seguir al botón
+            if (chatbotContainer.style.display === 'block') {
+                updateChatbotContainerPosition();
+            }
+        }
+    }
+    
+    // Hacer arrastrable el botón del chatbot
+    makeDraggable(chatbotToggle);
+    
+    // Función para actualizar la posición del contenedor del chatbot
+    function updateChatbotContainerPosition() {
+        const toggleRect = chatbotToggle.getBoundingClientRect();
+        
+        // Determinar la mejor posición basada en la ubicación actual del botón
+        const windowWidth = window.innerWidth;
+        const windowHeight = window.innerHeight;
+        
+        // Si está cerca del borde derecho, posicionar el contenedor a la izquierda del botón
+        if (toggleRect.right > windowWidth - 310) {
+            chatbotContainer.style.right = (windowWidth - toggleRect.left) + "px";
+            chatbotContainer.style.left = "auto";
+        } else {
+            chatbotContainer.style.left = toggleRect.left + "px";
+            chatbotContainer.style.right = "auto";
+        }
+        
+        // Si está cerca del borde superior, posicionar el contenedor debajo del botón
+        if (toggleRect.top < 420) {
+            chatbotContainer.style.top = (toggleRect.bottom + 10) + "px";
+            chatbotContainer.style.bottom = "auto";
+        } else {
+            chatbotContainer.style.bottom = (windowHeight - toggleRect.top + 10) + "px";
+            chatbotContainer.style.top = "auto";
+        }
+    }
+    
+    // Manejar el clic en el botón del chatbot
+    chatbotToggle.addEventListener('click', (e) => {
+        // Prevenir que el clic active el arrastre
+        if (e.target === chatbotToggle || chatbotToggle.contains(e.target)) {
+            e.stopPropagation();
+            
+            // Reiniciar temporizador de inactividad
+            resetIdleTimer();
+            
+            if (chatbotContainer.style.display === 'none') {
+                chatbotContainer.style.display = 'block';
+                updateChatbotContainerPosition();
+            } else {
+                chatbotContainer.style.display = 'none';
+            }
+        }
+    });
+    
+    // Manejar el clic en el botón de cerrar
+    closeBtn.addEventListener('click', () => {
+        chatbotContainer.style.display = 'none';
+        // Reiniciar temporizador de inactividad
+        resetIdleTimer();
+    });
+    
+    // Actualizar la posición del contenedor cuando se redimensiona la ventana
+    window.addEventListener('resize', () => {
+        if (chatbotContainer.style.display === 'block') {
+            updateChatbotContainerPosition();
+        }
+        // Reiniciar temporizador de inactividad
+        resetIdleTimer();
+    });
+    
+    // Reiniciar el temporizador cuando hay actividad en la página
+    document.addEventListener('mousemove', () => {
+        resetIdleTimer();
+    });
+    
+    document.addEventListener('touchmove', () => {
+        resetIdleTimer();
+    });
+    
+    document.addEventListener('click', () => {
+        resetIdleTimer();
+    });
+    
+    document.addEventListener('keypress', () => {
+        resetIdleTimer();
+    });
+    
+    // Activar modo inactivo después de cargar la página
+    setTimeout(activateIdleMode, 2000);
+});
+</script>
+
+</head>
+
+<body>
+    <!-- Topbar Start -->
+    <div class="container-fluid">
+        <div class="row bg-secondary py-2 px-lg-5">
+            <div class="col-lg-6 text-center text-lg-left mb-2 mb-lg-0">
+                <div class="d-inline-flex align-items-center">
+                    <a class="text-white pr-3" href="">Preguntas Frecuentes</a>
+                    <span class="text-white">|</span>
+                    <a class="text-white px-3" href="">Soporte</a>
+                    <span class="text-white">|</span>
+                    <a class="text-white pl-3" href="">Clientes</a>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center text-lg-right">
+                <div class="d-inline-flex align-items-center">
+                    <a class="text-white px-3" href="">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a class="text-white px-3" href="">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a class="text-white pl-3" href="">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="row py-3 px-lg-5">
+            <div class="col-lg-4">
+                <a href="" class="navbar-brand d-none d-lg-block">
+                    <h1 class="m-0 display-5 text-capitalize"><span class="text-primary">Constr</span>XYZ</h1>
+                </a>
+            </div>
+            <div class="col-lg-8 text-center text-lg-right">
+                <div class="d-inline-flex align-items-center">
+                    <div class="d-inline-flex flex-column text-center pr-3 border-right">
+                        <h6>Horario Oficina</h6>
+                        <p class="m-0">Lun-Vie 7:00AM - 5:00PM</p>
+                    </div>
+                    <div class="d-inline-flex flex-column text-center px-3 border-right">
+                        <h6>Email Proyectos</h6>
+                        <p class="m-0">proyectos@constrxyz.com</p>
+                    </div>
+                    <div class="d-inline-flex flex-column text-center pl-3">
+                        <h6>Emergencias</h6>
+                        <p class="m-0">+57 310 123 4567</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Topbar End -->
+
+    <!-- Navbar Start -->
+    <div class="container-fluid p-0">
+        <nav class="navbar navbar-expand-lg bg-dark navbar-dark py-3 py-lg-0 px-lg-5">
+            <a href="" class="navbar-brand d-block d-lg-none">
+                <h1 class="m-0 display-5 text-capitalize font-italic text-white"><span class="text-primary">Constr</span>XYZ</h1>
+            </a>
+            <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-between px-3" id="navbarCollapse">
+                <div class="navbar-nav mr-auto py-0">
+                    <a href="index.html" class="nav-item nav-link active">Inicio</a>
+                    <a href="about.html" class="nav-item nav-link">Nosotros</a>
+                    <a href="service.html" class="nav-item nav-link">Servicios</a>
+                    <a href="price.html" class="nav-item nav-link">Presupuestos</a>
+                    <a href="booking.html" class="nav-item nav-link">Proyectos</a>
+                    <div class="nav-item dropdown">
+                    
+                        <div class="dropdown-menu rounded-0 m-0">
+                            <a href="blog.html" class="dropdown-item">Blog Técnico</a>
+                            <a href="single.html" class="dropdown-item">Certificaciones</a>
+                        </div>
+                    </div>
+                    <a href="contact.html" class="nav-item nav-link">Contacto</a>
+                </div>
+                <a href="contact.html" class="btn btn-lg btn-primary px-3 d-none d-lg-block">Cotizar Ahora</a>
+            </div>
+        </nav>
+    </div>
+    <!-- Navbar End -->
+
+    <!-- Carousel Start -->
+    <div class="container-fluid p-0">
+        <div id="header-carousel" class="carousel slide" data-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <video class="w-100" autoplay loop muted>
+                        <source src="img/videconstr.mp4" type="video/mp4">
+                        Tu navegador no soporta la etiqueta de video.
+                    </video>
+                    <div class="carousel-caption d-flex flex-column align-items-center justify-content-center">
+                        <div class="p-3" style="max-width: 900px;">
+                            <h3 class="text-white mb-3 d-none d-sm-block">Expertos en Construcción</h3>
+                            <h1 class="display-3 text-white mb-3">Construyendo Futuros</h1>
+                            <h5 class="text-white mb-3 d-none d-sm-block">Más de 20 años transformando espacios</h5>
+                            <a href="booking.html" class="btn btn-lg btn-primary mt-3 mt-md-4 px-4">Solicitar Presupuesto</a>
+                            <a href="booking.html" class="btn btn-lg btn-secondary mt-3 mt-md-4 px-4">Ver Proyectos</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <video class="w-100" autoplay loop muted>
+                        <source src="img/video2crousel.mp4" type="video/mp4">
+                        Tu navegador no soporta la etiqueta de video.
+                    </video>
+                    <div class="carousel-caption d-flex flex-column align-items-center justify-content-center">
+                        <div class="p-3" style="max-width: 900px;">
+                            <h3 class="text-white mb-3 d-none d-sm-block">Ingeniería Especializada</h3>
+                            <h1 class="display-3 text-white mb-3">Soluciones Integrales</h1>
+                            <h5 class="text-white mb-3 d-none d-sm-block">Calidad y compromiso en cada proyecto</h5>
+                            <a href="service.html" class="btn btn-lg btn-primary mt-3 mt-md-4 px-4">Nuestros Servicios</a>
+                            <a href="contact.html" class="btn btn-lg btn-secondary mt-3 mt-md-4 px-4">Contactar Ingeniero</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <a class="carousel-control-prev" href="#header-carousel" data-slide="prev">
+                <div class="btn btn-primary rounded" style="width: 45px; height: 45px;">
+                    <span class="carousel-control-prev-icon mb-n2"></span>
+                </div>
+            </a>
+            <a class="carousel-control-next" href="#header-carousel" data-slide="next">
+                <div class="btn btn-primary rounded" style="width: 45px; height: 45px;">
+                    <span class="carousel-control-next-icon mb-n2"></span>
+                </div>
+            </a>
+        </div>
+    </div>
+    <!-- Carousel End -->
+
+<!-- Cotización Start -->
+<div class="container-fluid bg-light">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-5">
+                <div class="bg-primary py-5 px-4 px-sm-5 text-center">
+                    <a href="contact.html" class="btn-contact">
+                        <span class="btn-text">¡Contáctanos!</span>
+                        <span class="btn-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0zM4.5 7.5a.5.5 0 0 0 0 1h5.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 1 0-.708.708L10.293 7.5H4.5z"/>
+                            </svg>
+                        </span>
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-7 py-5 py-lg-0 px-3 px-lg-5">
+                <h4 class="text-secondary mb-3">¿Planificando una obra?</h4>
+                <h1 class="display-4 mb-4">Expertos en <span class="text-primary">Gestión de Proyectos</span></h1>
+                <p>Soluciones integrales desde el diseño hasta la entrega final</p>
+                <div class="row py-2">
+                    <div class="col-sm-6">
+                        <div class="d-flex flex-column service-item">
+                            <div class="d-flex align-items-center mb-2">
+                                <img src="Iconos/construccionr.png" alt="Icono de Construcción Residencial" class="icono">
+                                <h5 class="text-truncate m-0">Construcción Residencial</h5>
+                            </div>
+                            <p>Viviendas unifamiliares y conjuntos cerrados</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="d-flex flex-column service-item">
+                            <div class="d-flex align-items-center mb-2">
+                                <img src="Iconos/remodela.png" alt="Icono de Remodelaciones" class="icono">
+                                <h5 class="text-truncate m-0">Remodelaciones</h5>
+                           </div>
+                            <p>Transformación y modernización de espacios</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="d-flex flex-column service-item">
+                            <div class="d-flex align-items-center mb-2">
+                                <img src="Iconos/obracivil.png" alt="Icono de Obras Civiles" class="icono">
+                                <h5 class="text-truncate m-0">Obras civiles</h5>
+                          </div>
+                            <p class="m-0">Infraestructura urbana y proyectos públicos</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="d-flex flex-column service-item">
+                            <div class="d-flex align-items-center mb-2">
+                                <img src="Iconos/consultoria.png" alt="Icono de Consultoría" class="icono">
+                                <h5 class="text-truncate m-0">Consultoría técnica</h5>
+                          </div>
+                            <p class="m-0">Asesoramiento especializado en proyectos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .btn-contact {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #40B3A2;
+        min-width: 220px;
+        border: 0;
+        border-radius: 8px;
+        box-shadow: 0 6px 16px rgba(64, 179, 162, 0.3);
+        padding: 14px 24px;
+        color: #fff;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        text-decoration: none;
+        overflow: hidden;
+        cursor: pointer;
+        animation: floating 1.5s ease-in-out infinite, glow 1.5s ease-in-out infinite;
+    }
+
+    .btn-contact:before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 255, 255, 0.2),
+            transparent
+        );
+        transition: all 0.6s;
+    }
+
+    .btn-contact:hover:before {
+        left: 100%;
+    }
+
+    .btn-contact:active {
+        animation-play-state: paused;
+        transform: translateY(2px);
+        box-shadow: 0 4px 8px rgba(64, 179, 162, 0.2);
+    }
+
+    .btn-text {
+        position: relative;
+        z-index: 1;
+        margin-right: 8px;
+    }
+
+    .btn-icon {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.3s ease;
+    }
+
+    .btn-contact:hover .btn-icon {
+        transform: translateX(4px);
+    }
+
+    @keyframes floating {
+        0% {
+            transform: translateY(0px);
+        }
+        50% {
+            transform: translateY(-5px);
+        }
+        100% {
+            transform: translateY(0px);
+        }
+    }
+
+    @keyframes glow {
+        0% {
+            box-shadow: 0 6px 16px rgba(64, 179, 162, 0.3);
+        }
+        50% {
+            box-shadow: 0 8px 20px rgba(64, 179, 162, 0.5);
+        }
+        100% {
+            box-shadow: 0 6px 16px rgba(64, 179, 162, 0.3);
+        }
+    }
+    
+    /* Added subtle hover animations for service items */
+    .service-item {
+        padding: 15px;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+    }
+    
+    .service-item:hover {
+        background-color: rgba(240, 240, 240, 0.5);
+        transform: translateY(-5px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+    
+    .service-item:hover .icono {
+        transform: scale(1.1);
+    }
+    
+    .icono {
+        transition: transform 0.3s ease;
+    }
+    
+    .service-item:hover h5 {
+        color: #F26640; /* Exact orange color from the image */
+    }
+</style>
+<!-- Cotización End -->
+
+<!-- segunda parte aqui  -->
+ <!-- Sobre Nosotros Start -->
+ <div class="container py-5">
+    <div class="row py-5">
+        <div class="col-lg-7 pb-5 pb-lg-0 px-3 px-lg-5">
+            <h4 class="text-secondary mb-3">Sobre Nosotros</h4>
+            <h1 class="display-4 mb-4"><span class="text-primary">Construcción</span> & <span class="text-secondary">Remodelación</span></h1>
+            <h5 class="text-muted mb-3">Más de 25 años transformando espacios con calidad y profesionalismo</h5>
+            <p class="mb-4">Especialistas en proyectos integrales de construcción, desde el diseño arquitectónico hasta la entrega final. Combinamos innovación tecnológica con estándares internacionales de calidad.</p>
+            <ul class="list-inline">
+                <li><h5><i class="fa fa-check-double text-secondary mr-3"></i>Certificación ISO 9001</h5></li>
+                <li><h5><i class="fa fa-check-double text-secondary mr-3"></i>Emergencias 24/7</h5></li>
+                <li><h5><i class="fa fa-check-double text-secondary mr-3"></i>Soporte Técnico Permanente</h5></li>
+            </ul>
+            <a href="" class="btn btn-lg btn-primary mt-3 px-4">Ver Más</a>
+        </div>
+        <div class="col-lg-5">
+            <div class="row px-3">
+                <div class="col-12 p-0">
+                    <img class="img-fluid w-100" src="img/diceño.jpg" alt="Equipo de construcción">
+                </div>
+                <div class="col-6 p-0">
+                    <img class="img-fluid w-100" src="img/andamios.jpg" alt="Proyecto en ejecución">
+                </div>
+                <div class="col-6 p-0">
+                    <img class="img-fluid w-100" src="img/cemento.jpg" alt="Obra terminada">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Sobre Nosotros End -->
+
+<!-- Servicios Start -->
+<div class="container-fluid bg-light pt-5">
+    <div class="container py-5">
+        <div class="d-flex flex-column text-center mb-5 wow fadeInUp" data-wow-delay="0.1s">
+            <h4 class="text-secondary mb-3">Nuestros Servicios</h4>
+            <h1 class="display-4 m-0"><span class="text-primary">Soluciones</span> Integrales</h1>
+        </div>
+        <div class="row pb-3">
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="d-flex flex-column text-center bg-white mb-2 p-3 p-sm-5 rounded shadow-sm hover-effect wow fadeInUp" data-wow-delay="0.2s">
+                    <div class="d-flex justify-content-center">
+                        <img src="Iconos/recidencial.gif" alt="Icono de Construcción Residencial" class="icono-grande mb-3 pulse-animation">
+                    </div>
+                    <h5 class="text-truncate m-0 mt-3">Construcción Residencial</h5>
+                    <p>Viviendas unifamiliares y conjuntos habitacionales con los más altos estándares de calidad</p>
+                    <a class="text-uppercase font-weight-bold btn-link" href="">Ver Detalles <i class="fas fa-arrow-right ml-1"></i></a>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="d-flex flex-column text-center bg-white mb-2 p-3 p-sm-5 rounded shadow-sm hover-effect wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="d-flex justify-content-center">
+                        <img src="Iconos/gestiondep.gif" alt="Icono de Gestión de Proyectos" class="icono-grande mb-3 pulse-animation">
+                    </div>
+                    <h5 class="text-truncate m-0 mt-2">Gestión de Proyectos</h5>
+                    <p>Coordinación integral desde diseño hasta ejecución de obras</p>
+                    <a class="text-uppercase font-weight-bold btn-link" href="">Ver Detalles <i class="fas fa-arrow-right ml-1"></i></a>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="d-flex flex-column text-center bg-white mb-2 p-3 p-sm-5 rounded shadow-sm hover-effect wow fadeInUp" data-wow-delay="0.4s">
+                    <div class="d-flex justify-content-center">
+                        <img src="Iconos/remodela.gif" alt="Icono de Remodelaciones Integrales" class="icono-grande mb-3 pulse-animation">
+                    </div>
+                    <h5 class="text-truncate m-0 mt-2">Remodelaciones Integrales</h5>
+                    <p>Transformación y modernización de espacios existentes</p>
+                    <a class="text-uppercase font-weight-bold btn-link" href="">Ver Detalles <i class="fas fa-arrow-right ml-1"></i></a>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="d-flex flex-column text-center bg-white mb-2 p-3 p-sm-5 rounded shadow-sm hover-effect wow fadeInUp" data-wow-delay="0.5s">
+                    <div class="d-flex justify-content-center">
+                        <img src="Iconos/ingeniero.gif" alt="Icono de Diseño Arquitectónico" class="icono-grande mb-3 pulse-animation">
+                    </div>
+                    <h5 class="text-truncate m-0 mt-2">Diseño Arquitectónico</h5>
+                    <p>Soluciones innovadoras y personalizadas para cada proyecto</p>
+                    <a class="text-uppercase font-weight-bold btn-link" href="">Ver Detalles <i class="fas fa-arrow-right ml-1"></i></a>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="d-flex flex-column text-center bg-white mb-2 p-3 p-sm-5 rounded shadow-sm hover-effect wow fadeInUp" data-wow-delay="0.6s">
+                    <div class="d-flex justify-content-center">
+                        <img src="Iconos/obra.gif" alt="Icono de Obras Civiles" class="icono-grande mb-3 pulse-animation">
+                    </div>
+                    <h5 class="text-truncate m-0 mt-2">Obras Civiles</h5>
+                    <p>Infraestructura urbana y proyectos de ingeniería civil</p>
+                    <a class="text-uppercase font-weight-bold btn-link" href="">Ver Detalles <i class="fas fa-arrow-right ml-1"></i></a>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="d-flex flex-column text-center bg-white mb-2 p-3 p-sm-5 rounded shadow-sm hover-effect wow fadeInUp" data-wow-delay="0.7s">
+                    <div class="d-flex justify-content-center">
+                        <img src="Iconos/consultor.gif" alt="Icono de Consultoría Técnica" class="icono-grande mb-3 pulse-animation">
+                    </div>
+                    <h5 class="text-truncate m-0 mt-2">Consultoría Técnica</h5>
+                    <p>Asesoramiento especializado en normativas constructivas</p>
+                    <a class="text-uppercase font-weight-bold btn-link" href="">Ver Detalles <i class="fas fa-arrow-right ml-1"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Animación para tarjetas */
+.hover-effect {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-effect:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Animación para iconos */
+.pulse-animation {
+    transition: transform 0.3s ease;
+}
+
+.hover-effect:hover .pulse-animation {
+    transform: scale(1.1);
+}
+
+/* Estilo para enlaces */
+.btn-link {
+    position: relative;
+    display: inline-block;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.btn-link:hover {
+    padding-right: 5px;
+    text-decoration: none;
+}
+
+.btn-link i {
+    transition: transform 0.3s ease;
+    display: inline-block;
+}
+
+.btn-link:hover i {
+    transform: translateX(5px);
+}
+
+/* Estilos adicionales para efectos visuales */
+.rounded {
+    border-radius: 10px !important;
+}
+
+.shadow-sm {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+</style>
+
+<!-- Script para las animaciones WOW -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/js/all.min.js"></script>
+<script>
+    // Inicializar la librería WOW para animaciones al hacer scroll
+    new WOW().init();
+</script>
+<!-- Servicios End -->
+
+<!-- Ventajas Start -->
+<div class="container">
+    <div class="row align-items-center">
+        <div class="col-lg-5">
+            <video class="img-fluid w-100" autoplay loop muted>
+                <source src="img/remodela.mp4" type="video/mp4">
+                Tu navegador no soporta la etiqueta de video.
+            </video>
+        </div>
+        <div class="col-lg-7 py-5 py-lg-0 px-3 px-lg-5">
+            <h4 class="text-secondary mb-3">¿Por Qué Elegirnos?</h4>
+            <h1 class="display-4 mb-4"><span class="text-primary">Excelencia</span> en Ejecución</h1>
+            <p class="mb-4">Comprometidos con la calidad, seguridad y cumplimiento de plazos en cada proyecto</p>
+            <div class="row py-2">
+                <div class="col-6">
+                    <!-- ultimos iconos aqui iconoscss -->
+                    <div class="d-flex align-items-center mb-4">
+                        <img src="Iconos/trg.png" alt="Icono de Profesionales Certificados" class="icono mr-3">
+                        <h5 class="text-truncate m-0">Profesionales Certificados</h5>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="d-flex align-items-center mb-4">
+                        <img src="Iconos/respuesta.png" alt="Icono de Respuesta Inmediata" class="icono mr-3">
+                        <h5 class="text-truncate m-0">Respuesta Inmediata</h5>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="d-flex align-items-center mb-4">
+                        <img src="Iconos/vanguardia.png" alt="Icono de Tecnología de Vanguardia" class="icono mr-3">
+                        <h5 class="text-truncate m-0">Tecnología de Vanguardia</h5>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="d-flex align-items-center mb-4">
+                        <img src="Iconos/garantia.png" alt="Icono de Garantía de 5 Años" class="icono mr-3">
+                        <h5 class="text-truncate m-0">Garantía de 5 Años</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Ventajas End -->
+
+<!-- Planes de Servicio Start -->
+<div class="container-fluid bg-light pt-5 pb-4">
+    <div class="container py-5">
+        <div class="d-flex flex-column text-center mb-5">
+            <h4 class="text-secondary mb-3">Nuestros Planes</h4>
+            <h1 class="display-4 m-0">Paquetes a <span class="text-primary">Su Medida</span></h1>
+        </div>
+        <div class="row">
+            <div class="col-lg-4 mb-4">
+                <div class="card border-0">
+                    <div class="card-header position-relative border-0 p-0 mb-4">
+                        <img class="card-img-top plan-img" src="img/basico.jpg" alt="Plan Básico">
+                        <div class="position-absolute d-flex flex-column align-items-center justify-content-center w-100 h-100" style="top: 0; left: 0; z-index: 1; background: rgba(0, 0, 0, .5);">
+                            <h3 class="text-primary mb-3">Básico</h3>
+                            <h1 class="display-4 text-white mb-0">
+                                <small class="align-top" style="font-size: 22px; line-height: 45px;">$</small>1.2M<small class="align-bottom" style="font-size: 16px; line-height: 40px;">/m²</small>
+                            </h1>
+                        </div>
+                    </div>
+                    <div class="card-body text-center p-0">
+                        <ul class="list-group list-group-flush mb-4">
+                            <li class="list-group-item p-2"><i class="fa fa-check text-secondary mr-2"></i>Diseño Estándar</li>
+                            <li class="list-group-item p-2"><i class="fa fa-check text-secondary mr-2"></i>Materiales Básicos</li>
+                            <li class="list-group-item p-2"><i class="fa fa-times text-danger mr-2"></i>Supervisión Full Time</li>
+                            <li class="list-group-item p-2"><i class="fa fa-times text-danger mr-2"></i>Garantía Extendida</li>
+                        </ul>
+                    </div>
+                    <div class="card-footer border-0 p-0">
+                        <a href="contact.html" class="btn btn-primary btn-block p-3" style="border-radius: 0;">Cotizar Ahora</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 mb-4">
+                <div class="card border-0">
+                    <div class="card-header position-relative border-0 p-0 mb-4">
+                        <img class="card-img-top plan-img" src="img/estandar.jpg" alt="Plan Estándar">
+                        <div class="position-absolute d-flex flex-column align-items-center justify-content-center w-100 h-100" style="top: 0; left: 0; z-index: 1; background: rgba(0, 0, 0, .5);">
+                            <h3 class="text-secondary mb-3">Estándar</h3>
+                            <h1 class="display-4 text-white mb-0">
+                                <small class="align-top" style="font-size: 22px; line-height: 45px;">$</small>2.5M<small class="align-bottom" style="font-size: 16px; line-height: 40px;">/m²</small>
+                            </h1>
+                        </div>
+                    </div>
+                    <div class="card-body text-center p-0">
+                        <ul class="list-group list-group-flush mb-4">
+                            <li class="list-group-item p-2"><i class="fa fa-check text-secondary mr-2"></i>Diseño Personalizado</li>
+                            <li class="list-group-item p-2"><i class="fa fa-check text-secondary mr-2"></i>Materiales Mejorados</li>
+                            <li class="list-group-item p-2"><i class="fa fa-check text-secondary mr-2"></i>Supervisión Diaria</li>
+                            <li class="list-group-item p-2"><i class="fa fa-times text-danger mr-2"></i>Garantía Extendida</li>
+                        </ul>
+                    </div>
+                    <div class="card-footer border-0 p-0">
+                        <a href="contact.html" class="btn btn-secondary btn-block p-3" style="border-radius: 0;">Cotizar Ahora</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 mb-4">
+                <div class="card border-0">
+                    <div class="card-header position-relative border-0 p-0 mb-4">
+                        <img class="card-img-top plan-img" src="img/premiun.jpg" alt="Plan Premium">
+                        <div class="position-absolute d-flex flex-column align-items-center justify-content-center w-100 h-100" style="top: 0; left: 0; z-index: 1; background: rgba(0, 0, 0, .5);">
+                            <h3 class="text-primary mb-3">Premium</h3>
+                            <h1 class="display-4 text-white mb-0">
+                                <small class="align-top" style="font-size: 22px; line-height: 45px;">$</small>4.8M<small class="align-bottom" style="font-size: 16px; line-height: 40px;">/m²</small>
+                            </h1>
+                        </div>
+                    </div>
+                    <div class="card-body text-center p-0">
+                        <ul class="list-group list-group-flush mb-4">
+                            <li class="list-group-item p-2"><i class="fa fa-check text-secondary mr-2"></i>Diseño Arquitectónico</li>
+                            <li class="list-group-item p-2"><i class="fa fa-check text-secondary mr-2"></i>Materiales Premium</li>
+                            <li class="list-group-item p-2"><i class="fa fa-check text-secondary mr-2"></i>Supervisión Full Time</li>
+                            <li class="list-group-item p-2"><i class="fa fa-check text-secondary mr-2"></i>Garantía 5 Años</li>
+                        </ul>
+                    </div>
+                    <div class="card-footer border-0 p-0">
+                        <a href="contact.html" class="btn btn-primary btn-block p-3" style="border-radius: 0;">Cotizar Ahora</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Planes de Servicio End -->
+
+<style>
+    .plan-img {
+        height: 300px; /* Ajusta la altura según sea necesario */
+        object-fit: cover;
+    }
+</style>
+
+    <!-- Team Start -->
+    <div class="container mt-5 pt-5 pb-3">
+        <div class="d-flex flex-column text-center mb-5">
+            <h4 class="text-secondary mb-3">Miembros del equipo</h4>
+            <h1 class="display-4 m-0">Sobre nuestro equipo <span class="text-primary">Equipo</span></h1>
+        </div>
+        <div class="row">
+            <div class="col-lg-3 col-md-6">
+                <div class="team card position-relative overflow-hidden border-0 mb-4">
+                    <img class="card-img-top" src="img/team1.jpg" alt="">
+                    <div class="card-body text-center p-0">
+                        <div class="team-text d-flex flex-column justify-content-center bg-light">
+                            <h5>Mollie Ross</h5>
+                            <i>Arquitecta Senior y Diseñadora Estructural.</i>
+                        </div>
+                        <div class="team-social d-flex align-items-center justify-content-center bg-dark">
+                            <a class="btn btn-outline-primary rounded-circle text-center mr-2 px-0" style="width: 36px; height: 36px;" href="#"><i class="fab fa-twitter"></i></a>
+                            <a class="btn btn-outline-primary rounded-circle text-center mr-2 px-0" style="width: 36px; height: 36px;" href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a class="btn btn-outline-primary rounded-circle text-center mr-2 px-0" style="width: 36px; height: 36px;" href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a class="btn btn-outline-primary rounded-circle text-center px-0" style="width: 36px; height: 36px;" href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="team card position-relative overflow-hidden border-0 mb-4">
+                    <img class="card-img-top" src="img/team2.jpg" alt="">
+                    <div class="card-body text-center p-0">
+                        <div class="team-text d-flex flex-column justify-content-center bg-light">
+                            <h5>Adrián Castillo</h5>
+                            <i>Ingeniero Civil y Director de Proyectos.</i>
+                        </div>
+                        <div class="team-social d-flex align-items-center justify-content-center bg-dark">
+                            <a class="btn btn-outline-primary rounded-circle text-center mr-2 px-0" style="width: 36px; height: 36px;" href="#"><i class="fab fa-twitter"></i></a>
+                            <a class="btn btn-outline-primary rounded-circle text-center mr-2 px-0" style="width: 36px; height: 36px;" href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a class="btn btn-outline-primary rounded-circle text-center mr-2 px-0" style="width: 36px; height: 36px;" href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a class="btn btn-outline-primary rounded-circle text-center px-0" style="width: 36px; height: 36px;" href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="team card position-relative overflow-hidden border-0 mb-4">
+                    <img class="card-img-top" src="img/tema3.jpg" alt="">
+                    <div class="card-body text-center p-0">
+                        <div class="team-text d-flex flex-column justify-content-center bg-light">
+                            <h5>Javier Mendoza</h5>
+                            <i>Jefe de Seguridad Industrial</i>
+                        </div>
+                        <div class="team-social d-flex align-items-center justify-content-center bg-dark">
+                            <a class="btn btn-outline-primary rounded-circle text-center mr-2 px-0" style="width: 36px; height: 36px;" href="#"><i class="fab fa-twitter"></i></a>
+                            <a class="btn btn-outline-primary rounded-circle text-center mr-2 px-0" style="width: 36px; height: 36px;" href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a class="btn btn-outline-primary rounded-circle text-center mr-2 px-0" style="width: 36px; height: 36px;" href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a class="btn btn-outline-primary rounded-circle text-center px-0" style="width: 36px; height: 36px;" href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="team card position-relative overflow-hidden border-0 mb-4">
+                    <img class="card-img-top" src="img/team4.jpg" alt="">
+                    <div class="card-body text-center p-0">
+                        <div class="team-text d-flex flex-column justify-content-center bg-light">
+                            <h5>Lilly Fry</h5>
+                            <i>CEO de la constructora Constr_XYZ</i>
+                        </div>
+                        <div class="team-social d-flex align-items-center justify-content-center bg-dark">
+                            <a class="btn btn-outline-primary rounded-circle text-center mr-2 px-0" style="width: 36px; height: 36px;" href="#"><i class="fab fa-twitter"></i></a>
+                            <a class="btn btn-outline-primary rounded-circle text-center mr-2 px-0" style="width: 36px; height: 36px;" href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a class="btn btn-outline-primary rounded-circle text-center mr-2 px-0" style="width: 36px; height: 36px;" href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a class="btn btn-outline-primary rounded-circle text-center px-0" style="width: 36px; height: 36px;" href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Team End -->
+
+<!-- parte 3 aqui  -->
+
+
+
+
+    <!-- Testimonios Inicio -->
+<div class="container-fluid bg-light my-5 p-0 py-5">
+    <div class="container p-0 py-5">
+        <div class="d-flex flex-column text-center mb-5">
+            <h4 class="text-secondary mb-3">Testimonios</h4>
+            <h1 class="display-4 m-0">Lo que dicen <span class="text-primary">nuestros clientes</span></h1>
+        </div>
+        <div class="owl-carousel testimonial-carousel">
+            <div class="bg-white mx-3 p-4">
+                <div class="d-flex align-items-end mb-3 mt-n4 ml-n4">
+                    <img class="img-fluid" src="img/testimonial-1.jpg" style="width: 80px; height: 80px;" alt="">
+                    <div class="ml-3">
+                        <h5>Juan Pérez</h5>
+                        <i>Propietario de Vivienda</i>
+                    </div>
+                </div>
+                <p class="m-0">Estoy muy satisfecho con la calidad de construcción de mi casa. La entrega fue puntual y cada detalle fue cuidadosamente trabajado. ¡Recomiendo esta empresa sin dudarlo!</p>
+            </div>
+            <div class="bg-white mx-3 p-4">
+                <div class="d-flex align-items-end mb-3 mt-n4 ml-n4">
+                    <img class="img-fluid" src="img/testimonial-2.jpg" style="width: 80px; height: 80px;" alt="">
+                    <div class="ml-3">
+                        <h5>María Rodríguez</h5>
+                        <i>Gerente de Proyecto</i>
+                    </div>
+                </div>
+                <p class="m-0">Trabajar con esta constructora ha sido una gran experiencia. Cumplieron con los plazos establecidos y lograron un diseño arquitectónico moderno y funcional para nuestras oficinas.</p>
+            </div>
+            <div class="bg-white mx-3 p-4">
+                <div class="d-flex align-items-end mb-3 mt-n4 ml-n4">
+                    <img class="img-fluid" src="img/testimonial-3.jpg" style="width: 80px; height: 80px;" alt="">
+                    <div class="ml-3">
+                        <h5>Carlos Méndez</h5>
+                        <i>Inversionista Inmobiliario</i>
+                    </div>
+                </div>
+                <p class="m-0">He trabajado con varias constructoras, pero esta se destacó por su transparencia y profesionalismo. Sus proyectos son de alta calidad y garantizan una excelente inversión.</p>
+            </div>
+            <div class="bg-white mx-3 p-4">
+                <div class="d-flex align-items-end mb-3 mt-n4 ml-n4">
+                    <img class="img-fluid" src="img/testimonial-4.jpg" style="width: 80px; height: 80px;" alt="">
+                    <div class="ml-3">
+                        <h5>Andrea López</h5>
+                        <i>Arquitecto</i>
+                    </div>
+                </div>
+                <p class="m-0">La colaboración con el equipo de construcción fue excelente. Supieron interpretar cada detalle del diseño y el resultado final superó mis expectativas. Sin duda, trabajaré con ellos nuevamente.</p>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Testimonios Fin -->
+
+    <!-- Testimonial End -->
+
+
+    <!-- Blog Inicio -->
+<div class="container pt-5">
+    <div class="d-flex flex-column text-center mb-5">
+        <h4 class="text-secondary mb-3">Blog de Construcción</h4>
+        <h1 class="display-4 m-0"><span class="text-primary">Enfocados en las últimas </span>tendencias de BIM</h1>
+    </div>
+    <div class="row pb-3">
+        <div class="col-lg-4 mb-4">
+            <div class="card border-0 mb-2">
+                <img class="card-img-top" src="img/img1.jpg" alt="">
+                <div class="card-body bg-light p-4">
+                    <h4 class="card-title text-truncate">Tendencias en construcción sostenible</h4>
+                    <div class="d-flex mb-3">
+                        <small class="mr-2"><i class="fa fa-user text-muted"></i> Admin</small>
+                        <small class="mr-2"><i class="fa fa-folder text-muted"></i> Innovación</small>
+                        <small class="mr-2"><i class="fa fa-comments text-muted"></i> 15</small>
+                    </div>
+                    <p>Descubre cómo la construcción ecológica está revolucionando el sector con materiales sostenibles y diseños eficientes en energía.</p>
+                    <a class="font-weight-bold" href="">Constr_XYZ</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 mb-4">
+            <div class="card border-0 mb-2">
+                <img class="card-img-top" src="img/img2.jpg" alt="">
+                <div class="card-body bg-light p-4">
+                    <h4 class="card-title text-truncate">Nuevas normativas en el sector</h4>
+                    <div class="d-flex mb-3">
+                        <small class="mr-2"><i class="fa fa-user text-muted"></i> Admin</small>
+                        <small class="mr-2"><i class="fa fa-folder text-muted"></i> Regulaciones</small>
+                        <small class="mr-2"><i class="fa fa-comments text-muted"></i> 22</small>
+                    </div>
+                    <p>Conoce las recientes modificaciones en las normativas de construcción y cómo afectan a los nuevos proyectos inmobiliarios.</p>
+                    <a class="font-weight-bold" href="">Constr_XYZ</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 mb-4">
+            <div class="card border-0 mb-2">
+                <img class="card-img-top" src="img/img3.jpg" alt="">
+                <div class="card-body bg-light p-4">
+                    <h4 class="card-title text-truncate">Casos de éxito en construcción</h4>
+                    <div class="d-flex mb-3">
+                        <small class="mr-2"><i class="fa fa-user text-muted"></i> Admin</small>
+                        <small class="mr-2"><i class="fa fa-folder text-muted"></i> Proyectos</small>
+                        <small class="mr-2"><i class="fa fa-comments text-muted"></i> 30</small>
+                    </div>
+                    <p>Exploramos algunos de nuestros proyectos más destacados y cómo logramos superar los desafíos del proceso constructivo.</p>
+                    <a class="font-weight-bold" href="">Constr_XYZ</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Blog Fin -->
+
+
+    <!-- Footer Inicio -->
+<div class="container-fluid bg-dark text-white mt-5 py-5 px-sm-3 px-md-5">
+    <div class="row pt-5">
+        <div class="col-lg-4 col-md-12 mb-5">
+            <h1 class="mb-3 display-5 text-capitalize text-white"><span class="text-primary">Constr</span> XYZ</h1>
+            <p class="m-0">Comprometidos con la innovación y la calidad en cada proyecto, ofrecemos soluciones constructivas eficientes y sostenibles. Desde infraestructuras modernas hasta desarrollos urbanos, construimos el futuro con responsabilidad y excelencia.</p>
+        </div>
+        <div class="col-lg-8 col-md-12">
+            <div class="row">
+                <div class="col-md-4 mb-5">
+                    <h5 class="text-primary mb-4">Contáctanos</h5>
+                    <p><i class="fa fa-map-marker-alt mr-2"></i>Av. Principal #123, Ciudad, País</p>
+                    <p><i class="fa fa-phone-alt mr-2"></i>+123 456 7890</p>
+                    <p><i class="fa fa-envelope mr-2"></i>info@constrxyz.com</p>
+                    <div class="d-flex justify-content-start mt-4">
+                        <a class="btn btn-outline-light rounded-circle text-center mr-2 px-0" style="width: 36px; height: 36px;" href="#"><i class="fab fa-twitter"></i></a>
+                        <a class="btn btn-outline-light rounded-circle text-center mr-2 px-0" style="width: 36px; height: 36px;" href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a class="btn btn-outline-light rounded-circle text-center mr-2 px-0" style="width: 36px; height: 36px;" href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a class="btn btn-outline-light rounded-circle text-center mr-2 px-0" style="width: 36px; height: 36px;" href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-5">
+                    <h5 class="text-primary mb-4">Enlaces Rápidos</h5>
+                    <div class="d-flex flex-column justify-content-start">
+                        <a class="text-white mb-2" href="#"><i class="fa fa-angle-right mr-2"></i>Inicio</a>
+                        <a class="text-white mb-2" href="#"><i class="fa fa-angle-right mr-2"></i>Sobre Nosotros</a>
+                        <a class="text-white mb-2" href="#"><i class="fa fa-angle-right mr-2"></i>Nuestros Servicios</a>
+                        <a class="text-white mb-2" href="#"><i class="fa fa-angle-right mr-2"></i>Proyectos</a>
+                        <a class="text-white" href="#"><i class="fa fa-angle-right mr-2"></i>Contáctanos</a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-5">
+                    <h5 class="text-primary mb-4">"Juntos construimos tu futuro" </h5>
+                    <form action="">
+                        <div class="form-group">
+                            <input type="text" class="form-control border-0" placeholder="Tu Nombre" required="required" />
+                        </div>
+                        <div class="form-group">
+                            <input type="email" class="form-control border-0" placeholder="Tu Correo" required="required" />
+                        </div>
+                        <div>
+                            <button class="btn btn-lg btn-primary btn-block border-0" type="submit"> "enviar"</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="container-fluid text-white py-4 px-sm-3 px-md-5" style="background: #111111;">
+    <div class="row">
+        <div class="col-md-6 text-center text-md-left mb-3 mb-md-0">
+            <p class="m-0 text-white">
+                &copy; <a class="text-white font-weight-bold" href="#">Constr XYZ</a>
+                
+            </p>
+        </div>
+        <div class="col-md-6 text-center text-md-right">
+            <ul class="nav d-inline-flex">
+                
+                <li class="nav-item">
+                    <a class="nav-link text-white py-0" href="terminos.html">Términos</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white py-0" href="PreguntasF.html">Preguntas Frecuentes</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white py-0" href="contact.html">Ayuda</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+<!-- Footer Fin -->
+
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary back-to-top"><i class="fa fa-angle-double-up"></i></a>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="lib/tempusdominus/js/moment.min.js"></script>
+    <script src="lib/tempusdominus/js/moment-timezone.min.js"></script>
+    <script src="lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
+
+    <!-- Contact Javascript File -->
+    <script src="mail/jqBootstrapValidation.min.js"></script>
+    <script src="mail/contact.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>
